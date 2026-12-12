@@ -190,7 +190,7 @@ Three open-source packages do rules 3 and 4, and part of rule 1, on your own mac
 
 A fourth package stands beside them: [`ltms-driver`](https://github.com/long-term-memory-structure/ltms-driver), an agent session driver in Go. It was designed first for the handoff from one context window to the next, and second for working across providers at the HTTP level. It keeps every event in an append-only store whose records are named by their hashes, and a handoff is an edge from one window to the next: a working piece of the larger design below.
 
-A map, a separate program, shows people the same history, by the same addresses. It is not open source or published yet; a picture is in the technicals below.
+A map, a separate program, shows people the same history, by the same addresses: [LTMS Reader](https://marketplace.visualstudio.com/items?itemName=Long-term-memory-structure.ltms-reader), a free preview for VS Code on Linux x64. It is not open source; a picture is in the technicals below.
 
 The larger design goes further; these are its ideas, not the packages' features. In the packages, an address is the start of a session file's name and a line or a turn in it. In the design, each record is filed under its hash, a short code computed from its contents, so a changed record no longer matches its code. Records point back to earlier ones by hash, a shape called a [DAG](https://docs.ipfs.tech/concepts/merkle-dag/) (the DAG in RAGDAG); a search by meaning answers with those hashes.
 
@@ -203,14 +203,14 @@ Who uses each package, and what it gives back:
 ```mermaid
 flowchart LR
   accTitle: Who uses what
-  accDescr: Your transcripts, one file per session in your project's folder under ~/.claude/projects/, are read by ltms (four commands that only read: index, skeleton, search, stats), which gives addresses to your agent and to you, by ltms-semantic, which searches by meaning and gives you addresses, and by ltms-reader, which shows you the text at an address in the terminal; the skill teaches your agent ltms's commands and how to read the one line at an address, which it reads from your transcripts itself; ltms pin, which you run, keeps copies of them past Claude Code's 30-day cleanup; and the map, not open source and not published yet, reads its own store and gives you the same addresses.
+  accDescr: Your transcripts, one file per session in your project's folder under ~/.claude/projects/, are read by ltms (four commands that only read: index, skeleton, search, stats), which gives addresses to your agent and to you, by ltms-semantic, which searches by meaning and gives you addresses, and by ltms-reader, which shows you the text at an address in the terminal; the skill teaches your agent ltms's commands and how to read the one line at an address, which it reads from your transcripts itself; ltms pin, which you run, keeps copies of them past Claude Code's 30-day cleanup; and the map, a free preview for VS Code and not open source, reads its own store and gives you the same addresses.
   folder[("<b>your transcripts</b><br/>~/.claude/projects/#lt;project#gt;/<br/>one file per session")]
   ltms["<b>ltms</b><br/>index#160;·#160;skeleton<br/>search · stats<br/>(they#160;only#160;read)"]
   skill["<b>the skill</b><br/>~/.claude/skills/ltms/"]
   semantic["<b>ltms-semantic</b><br/>search#160;by#160;meaning"]
   reader["<b>ltms-reader</b><br/>in#160;the#160;terminal"]
   store[("<b>the#160;map's#160;own#160;store</b>")]
-  map["<b>the map</b><br/>not#160;open#160;source,<br/>not#160;published#160;yet"]
+  map["<b>the map</b><br/>free,#160;in#160;VS#160;Code,<br/>not#160;open#160;source"]
   copies[("<b>copies</b><br/>past#160;Claude#160;Code's<br/>30-day#160;cleanup")]
   agent(["#160;<br/>your agent<br/>#160;"])
   you(["#160;<br/>you<br/>#160;"])
@@ -338,11 +338,11 @@ A full-screen terminal view of your sessions, down to the text behind every addr
 
 ![The map: one agent's history laid out by meaning and coloured by region, a route and one session's path drawn across it, and on the right the conversation at one address](map-by-region.jpg)
 
-The map, the Substrate Viewer, is a VS Code extension that lays out every turn of an agent's history by meaning. You can find any moment by its exact words or by what it was about, see the route between two moments, open the anatomy of a session, and read the record behind any turn, checked against its stored hash. It never changes your transcripts, and it sends no telemetry.
+The map, [LTMS Reader](https://marketplace.visualstudio.com/items?itemName=Long-term-memory-structure.ltms-reader), is a VS Code extension that lays out every turn of an agent's history by meaning. You can find any moment by its exact words or by what it was about, see the route between two moments, open the anatomy of a session, and read the record behind any turn, checked against its stored hash. It never changes your transcripts, and it sends no telemetry.
 
 The address of a session's turn on the map, such as `373122f4:T014`, is the one ltms gives the agent. A turn you find on the map, the agent can open, and one the agent cites, you can open on the map by its address.
 
-The map is not open source, and it is not published yet. It is a separate program that uses the same addresses as the three open-source packages above. The picture shows the history of Moshe, the agent these tools were built with, from June to November 2026.
+The map has been on the Visual Studio Marketplace since 2 December 2026, as a free preview for Linux on x64. It is not open source. It is a different program from the `ltms-reader` package above, and it uses the same addresses as the three open-source packages. The picture shows the history of Moshe, the agent these tools were built with, from June to November 2026.
 
 ### What stays on your machine
 
