@@ -280,7 +280,7 @@ A pin copies only what exists when it runs; [the ltms README](https://github.com
 
 ### Why it works
 
-The measurement behind rule 2 above: with `/compact` (the command that compacts a session on demand) on Claude Code 2.1.270 and 2.1.300, compaction only adds to the transcript; on 2.1.300 the summary also names the transcript's file. Automatic compaction, and compaction after tool calls, were not tested. What each model's summary kept, measured: [the compaction page](https://long-term-memory-structure.github.io/long-term-memory-structure/compaction.html).
+The measurement behind rule 2 above: with `/compact` (the command that compacts a session on demand) on Claude Code 2.1.270 and 2.1.300, compaction only adds to the transcript; on 2.1.300 the summary also names the transcript's file. Automatic compaction, and compaction after tool calls, were not tested. What each model's summary kept, measured: [the compaction page](https://compaction.ltms.sh/).
 
 But the file is hard to read back: one line can be hundreds of kilobytes.
 
@@ -361,7 +361,7 @@ A line your agent reads back from a transcript enters its context, which Claude 
 ### Read more
 
 - The READMEs of [ltms](https://github.com/long-term-memory-structure/long-term-memory-structure), [ltms-reader](https://github.com/long-term-memory-structure/ltms-reader) and [ltms-semantic](https://github.com/long-term-memory-structure/ltms-semantic): how each works, and its limits.
-- [Claude Code's compaction doesn't delete your history. It re-roots it.](https://long-term-memory-structure.github.io/long-term-memory-structure/compaction.html): what compaction writes, measured.
+- [Claude Code's compaction doesn't delete your history. It re-roots it.](https://compaction.ltms.sh/): what compaction writes, measured.
 
 ## Status
 
